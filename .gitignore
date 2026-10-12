@@ -1,0 +1,21 @@
+# Build outputs
+/Debug/
+/Release/
+
+# STM32CubeIDE metadata (regenerated from the tracked .ioc)
+/.cproject
+/.project
+/.mxproject
+/.settings/
+*.launch
+
+# Local Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# Backup and temporary files
+*.bak
+*~
+*.swp
+*.swo

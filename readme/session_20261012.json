@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-12",
+  "scope": "Initial Sensor GPIO/CAN/RTOS skeleton; application layers not implemented",
+  "build": {
+    "configuration": "Debug",
+    "command": "make -B -j4 -C STM32F103_sensors/Debug all",
+    "toolchain": "GNU Tools for STM32 13.3.rel1",
+    "exit_code": 0,
+    "errors": 0,
+    "warnings": 0,
+    "size": {
+      "text": 19404,
+      "data": 16,
+      "bss": 15344
+    },
+    "bench": "NOT RUN",
+    "flash_programming": "NOT RUN"
+  },
+  "build_input_sha256": {
+    "STM32F103_sensors/.project": "8a7cefab9f71db9da01bb0c45fe53f6e624d1f583f2b13dd5544b02b64628889",
+    "STM32F103_sensors/.cproject": "c5c43f6bfb632855225636c6c3a0c2adacbdaa55c490fe96a7126ff911b1b18d",
+    "STM32F103_sensors/STM32F103_sensors.ioc": "8d68928a112893e1a89a3ec88a33e3303acb3d716c6da6ba5127096823b61908",
+    "STM32F103_sensors/STM32F103C8TX_FLASH.ld": "5db2ec1344877abc07c464a27fe75bf740c571183ab8df18cceb20ffedc1b391",
+    "STM32F103_sensors/Debug/STM32F103_sensors.elf": "c571959b8fab070c9b24497a2886d4c2070c60816a9579a6aea12526d752a5b9",
+    "STM32F103_sensors/Core/Inc/FreeRTOSConfig.h": "91d3c0ab6e8c41ec994e378c2b6fe7bfd3c2e6c843643baa8c38e21efc718177",
+    "STM32F103_sensors/Core/Inc/main.h": "72d23c8afde1c1a9c5de19303108452c2d55dbc9880eaab2d16459e980cdb937",
+    "STM32F103_sensors/Core/Inc/stm32f1xx_hal_conf.h": "d26c146d47ebad091a196ff353e1fa953e2ae70eaa13f123bcc022e1406c6420",
+    "STM32F103_sensors/Core/Inc/stm32f1xx_it.h": "87d54c52030195d8d1e5af2d8e426423a0af74f30b590077184c4b148ab9640d",
+    "STM32F103_sensors/Core/Src/freertos.c": "83ee77bdc9cd53ee615d47caf7ade123acefeadd922beb3b468c4037b6130559",
+    "STM32F103_sensors/Core/Src/main.c": "3257a5c1d8ae7b1ce97e8b4c4a1e0de62f9b6d674ca4f1d08289f35ef44bf62e",
+    "STM32F103_sensors/Core/Src/stm32f1xx_hal_msp.c": "3cf501afd7436d338f248f97f404d25096c3f56d28de54878abc0e6cec179bed",
+    "STM32F103_sensors/Core/Src/stm32f1xx_hal_timebase_tim.c": "ea8b855b36b90005fa9a2a9ddf7851da282c4bcfc79604dcb437282964899049",
+    "STM32F103_sensors/Core/Src/stm32f1xx_it.c": "a30d221a4a8fef1d90e87671f4a022286ca73962be9910e67634efba7f522077",
+    "STM32F103_sensors/Core/Src/syscalls.c": "1589f3d61a3625fb2e4604c6ffd48518fda29d1b78bf774b2d91d76236e1777f",
+    "STM32F103_sensors/Core/Src/sysmem.c": "ae7da85ddcf68727218002cace4d885d363c9e1cd1955ca1b10ccc5e3075b9b5",
+    "STM32F103_sensors/Core/Src/system_stm32f1xx.c": "6f13b57054f33b4dcb8f3f23fa05b2942d9dca8abd9a2a08ecde6f99693505a5",
+    "DDS-240_readme/DDS-240_eko_system/Sensor/docs/Диск позиционирования (дозатора) - описание.pdf": "10bcd0e93497fd09959eedbce0ee2cd5a93b0098b5d491c685b4283cf15a1f29",
+    "DDS-240_readme/DDS-240_eko_system/Sensor/docs/Диск позиционирования (миксер) - описание.pdf": "e52dfba852705cbcdc2e36ce309342bf2105f0e357b1a8ab879425883d1a9aae",
+    "DDS-240_readme/DDS-240_eko_system/Sensor/docs/Плата датчиков.pdf": "7d1d85c51df9613c542ed2ce8208c3d85e697f5919becb83312226639d7291f3"
+  },
+  "shared_document_sha256": {
+    "DDS-240_readme/DDS-240_eko_system/Sensor/NEXT_SESSION_PROMPT.md": "4ef9e2fb801ffe743e8a1e92b819b5ccb21d7fdc7997e2ac5e0e31268e638072",
+    "DDS-240_readme/DDS-240_eko_system/Sensor/README.md": "0ae6913227cec2548a545ba1bb972d4300bf899d9bc74678c79e8c5d694e32af",
+    "DDS-240_readme/DDS-240_eko_system/Sensor/SENSOR_EXECUTOR_IMPLEMENTATION_PLAN.md": "43500c82b449bcd2802dabef22e5d42d29ccbe68049342f0ab52d677c044d5d3",
+    "DDS-240_readme/DDS-240_eko_system/Sensor/SENSOR_EXECUTOR_REPORT.md": "48d2cfab078945ced2e16d64916885bae86f8dc367f85b544041208c71739202",
+    "DDS-240_readme/DDS-240_eko_system/Sensor/SENSOR_EXECUTOR_REQUIREMENTS.md": "a2ed5754a661e25e296cfcb36728d53df05e3f539e58d33f47ff77d600eeefb0",
+    "DDS-240_readme/DDS-240_eko_system/Sensor/Technical_Assignment_20260507_Sensor_Position_Executor.md": "b7f29a94dd99300ad7ddffbc5f7ce59abfb1128cff456d83c401d437418ff976",
+    "DDS-240_readme/DDS-240_eko_system/Sensor/docs/Диск позиционирования (дозатора) - описание.pdf": "10bcd0e93497fd09959eedbce0ee2cd5a93b0098b5d491c685b4283cf15a1f29",
+    "DDS-240_readme/DDS-240_eko_system/Sensor/docs/Диск позиционирования (миксер) - описание.pdf": "e52dfba852705cbcdc2e36ce309342bf2105f0e357b1a8ab879425883d1a9aae",
+    "DDS-240_readme/DDS-240_eko_system/Sensor/docs/Плата датчиков.pdf": "7d1d85c51df9613c542ed2ce8208c3d85e697f5919becb83312226639d7291f3",
+    "DDS-240_readme/DDS-240_eko_system/Sensor/test_artifacts/configuration_20261012/manifest.json": "a1b6f7667ca662852eeed664e947d228175a90341ae17441397583274641d1f8",
+    "DDS-240_readme/DDS-240_eko_system/Sensor/test_artifacts/configuration_20261012/build.log": "62226cc0fa9238365aed2b3ab7c9ad2e5c286575fa0c342e03b5baef02cf2545"
+  },
+  "path_base": "workspace root (parent of this repository)",
+  "notes": [
+    "Shared documentation is maintained outside the firmware repository.",
+    "Build outputs and IDE metadata are ignored; STM32CubeIDE project is regenerated from the tracked .ioc.",
+    "NodeID, DeviceType and domain CAN commands remain unassigned."
+  ]
+}

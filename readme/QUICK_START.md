@@ -7,16 +7,18 @@
    [актуальную точку остановки](../../DDS-240_readme/DDS-240_eko_system/Sensor/NEXT_SESSION_PROMPT.md).
 3. Сверить [план](../../DDS-240_readme/DDS-240_eko_system/Sensor/SENSOR_EXECUTOR_IMPLEMENTATION_PLAN.md)
    и [требования](../../DDS-240_readme/DDS-240_eko_system/Sensor/SENSOR_EXECUTOR_REQUIREMENTS.md).
-4. Проверить текущие .ioc, Core/Src/main.c и локальные изменения до предложения кода.
-   Общие слои App ещё предстоит реализовать; четыре Cube-задачи — заглушки.
-5. Продолжить ближайший блок из точки остановки: назначение установленных каналов/пар,
-   полярность и контракт свежего чтения. Не запускать старые тесты насосов/Thermo.
+4. Проверить текущие файлы перед правками. CAN Handler, app_flash и Dispatcher
+   подключены; raw-драйвер и маппинг 20 каналов реализованы.
+   Sensor Controller и supervisor ещё не подключены. IWDG уже запускается.
+5. Продолжить работу с маской комплектации: её незавершённая реализация
+   удалена по запросу пользователя. Циклы Cube в обёртках сохранять.
 
 ## Проверка сборки
 
 В CubeIDE выбрать Debug и Build Project. Сборка не прошивает плату.
-Последний зафиксированный результат и хеши — в
-[манифесте](../../DDS-240_readme/DDS-240_eko_system/Sensor/test_artifacts/configuration_20261012/manifest.json).
+Последний снимок файлов и существующего образа — в
+[манифесте 13.10](../../DDS-240_readme/DDS-240_eko_system/Sensor/test_artifacts/checkpoint_20261013_evening/manifest.json).
+Debug после удаления маски собран ассистентом без ошибок/предупреждений.
 При необходимости из терминала, находясь в корне workspace:
 
 ```bash

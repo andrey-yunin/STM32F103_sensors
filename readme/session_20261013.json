@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-13",
+  "parent_commit": "8037607",
+  "checkpoint": "CAN services and 20-channel mapping; before installed-channel mask",
+  "completed": [
+    "CAN Handler and Dispatcher F001-F007 connected",
+    "NodeID Flash configuration, 12 bytes, magic 0x55AAEEFF",
+    "Watchdog module and IWDG initialization",
+    "Raw GPIO input driver and mapping channels 1-20 to XS1-XS20"
+  ],
+  "pending": [
+    "Installed-channel mask: unfinished changes removed",
+    "Sensor Controller and domain queue",
+    "Watchdog supervisor connection",
+    "Domain CAN contract and hardware verification"
+  ],
+  "build": {
+    "configuration": "Debug",
+    "errors": 0,
+    "warnings": 0,
+    "text": 31092,
+    "data": 16,
+    "bss": 15504,
+    "user_confirmed_clean": true
+  },
+  "bench": "NOT RUN",
+  "handoff": "../DDS-240_readme/DDS-240_eko_system/Sensor/NEXT_SESSION_PROMPT.md",
+  "ide_note": "IDE metadata is ignored by existing policy; Debug requires App source entry and App/inc include path. Existing project also includes App/inc/tasks.",
+  "sha256": {
+    "App/inc/app_config.h": "2ccfa0688d131879c0563b6e767c9c1653c93fd7219dda09f51a138bbb6d663a",
+    "App/inc/app_flash.h": "9f76d74b9872fbbec2d7ea8e071e9b3da651a2e456e333fdccff5f4657e57312",
+    "App/inc/app_queues.h": "592d5f56b155a710e75d33ac0ef041dabdebbea423aa157a3227e6310e3f93d2",
+    "App/inc/app_safety.h": "e334b9f3227a52ab3898f9aa1d403f2e81c9561a327c974d815bf0bfedef4ca0",
+    "App/inc/can_protocol.h": "e66ac1e869adda70d9e773e92e1304d68e537dc6d284f03b1590e7fd6fe17db8",
+    "App/inc/device_mapping.h": "5ef208deeb8070cb6adfbea035bb46c1652eb7e2ee8e358a4a4dc0c24382a0bc",
+    "App/inc/drivers/sensor_inputs.h": "2f7459ae905857eb460c09e1109bdbd4d0ca93374c22c51e492a9cdb3caa0217",
+    "App/inc/tasks/task_can_handler.h": "44c727b35ae63255f48bcca588fc98ae35d54066d98feb73cf94299f3a3ed209",
+    "App/inc/tasks/task_dispatcher.h": "eaeef7acebb1ae52747daab3fe8b49009dd1d1d6d8fa10f08211be41066a80c0",
+    "App/inc/tasks/task_sensor_controller.h": "fd26632e9416a3a0a4d77fec75ab01d4e5ae003fbc3d83d51398560170e223b8",
+    "App/inc/tasks/task_watchdog.h": "3c3b66fac689dafdc83096e2b474c86893412e44d9d28575f751bdb98055e87c",
+    "App/src/app_flash.c": "36ed01b3354abac4c78037eac72048daa9e7b9408c30742103ddbe77600040b1",
+    "App/src/app_safety.c": "bbe4f0c5ef66d328c2e0a6550c5f2a39073e1d432305643b1f9fdda723961e2b",
+    "App/src/device_mapping.c": "4f7259868b3708a28ec7e86671721ae6f613114851fdbb7733ed04a16d3b1628",
+    "App/src/drivers/sensor_inputs.c": "ef18dad2a8a3b5522853814139e9a7aab943c1c3e1c0d7c9bdde9bbcdc6fd53b",
+    "App/src/tasks/task_can_handler.c": "95129b8fb236b651ce484f30bb1e39c127b4dcb5a4a97facf0c3644ddf2969a8",
+    "App/src/tasks/task_dispatcher.c": "fbb619c111e1172c2628dfb83fe5a52b01558aa2ff2d423cf3817bc283a88032",
+    "App/src/tasks/task_sensor_controller.c": "f99f25bf09e9e4bc94ac6ab6059e13c40e3fa48dd751fffd70eb5b1e3a5cf2bc",
+    "App/src/tasks/task_watchdog.c": "64ae581068fd7b86b7590e1957db89aaa01222b2868a683e05b05cce986905a7",
+    "Core/Src/main.c": "2417ac9b376c98cc9690d8203b668793689db33ccc26e92a94bb109f2aeaadcf",
+    "Core/Src/stm32f1xx_it.c": "65eaa754cd2e1d3bcfb675285be964caec44d398bd24c9ad8444a6999125cc45",
+    "STM32F103_sensors.ioc": "119ac10220fbe99506c2c515f3800ba08e0dd0061f18baa1f5fe63a32155ee11",
+    "STM32F103C8TX_FLASH.ld": "5d31d9d4ee786f14a741954664231be9c7d0ef0d56ec072a9b877eb7813d886e"
+  }
+}

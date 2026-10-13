@@ -7,15 +7,16 @@ Conductor.
 
 ## Current Status
 
-As of **2026-10-12**, the STM32CubeMX-generated GPIO, CAN and FreeRTOS skeleton
-is configured and builds successfully in Debug with **0 errors and 0 warnings**.
-GPIO assignments have been checked against the board schematic.
+As of **2026-10-13**, CAN transport, persistent NodeID configuration and
+Dispatcher services F001–F007 are connected. The raw GPIO driver and mapping
+for all 20 channels are implemented. Channels 12–18 are reserved; 19 and 20
+are the water and waste inputs. NodeID is 0x90–0x9F (default 0x90), DeviceType 0x08.
 
-The four tasks currently contain generated `osDelay(1)` loops. Application
-queues, sensor processing, CAN command handling, common services, persistent
-configuration and watchdog supervision are not implemented yet. Hardware
-acceptance testing has not been performed. NodeID, DeviceType and sensor
-command identifiers remain unassigned.
+The unfinished installed-channel mask was removed at the user's request;
+work resumes with that feature next session. Sensor Controller and watchdog
+supervisor are not connected yet; hardware IWDG is already enabled.
+Debug builds without errors or warnings. Hardware acceptance testing has
+not been performed; domain CAN commands remain to be defined.
 
 ## Hardware
 

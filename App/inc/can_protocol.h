@@ -7,7 +7,6 @@
  * Локальный контракт CAN для Sensor Executor.
  *
  * Константы соответствуют dds240_global_config.h.
- * Общий формат и API ответов перенесены из Heater/Cooler.
  * Заголовок не запускает CAN и не реализует обработчики команд.
  *
  */
@@ -106,6 +105,27 @@
 #define SRV_MAGIC_REBOOT              0x55AAU
 #define SRV_MAGIC_FACTORY_RESET       0xDEADU
 
+// --- Конфигурация комплектации Sensor ---
+
+/*
+ * Команды платы оптических входов и герконов.
+ * DLC=8; код команды и маска передаются little-endian.
+ *
+ * GET: bytes 2..7 не используются.
+ * Ответ: ACK -> DATA -> DONE.
+ * DATA: 02 80, затем uint32 маски, затем два нулевых байта.
+ *
+ * SET: bytes 3..6 — uint32 маски; bytes 2 и 7 не используются.
+ * Допустимы только биты 0..19.
+ * Ответ: ACK -> DONE после изменения RAM.
+ * Сохранение во Flash — отдельной командой F003.
+ *
+ * Биты 20..31 маски должны быть нулевыми.
+ * Недопустимая маска: CAN_ERR_INVALID_PARAM.
+ */
+#define CAN_CMD_SENSOR_GET_INSTALLED_MASK  0x9022U
+#define CAN_CMD_SENSOR_SET_INSTALLED_MASK  0x9023U
+
 // --- Общие коды NACK ---
 
 /*
@@ -194,7 +214,7 @@ void CAN_SendNack(uint16_t cmd_code, uint16_t error_code);
 /*
  * Передаёт фрагмент данных: len <= CAN_DATA_PAYLOAD_MAX.
  * sequence_info содержит индекс и признак EOT.
- * cmd_code сохранён в API HC, но в payload DATA не кодируется.
+ * cmd_code сохранён в API, но в payload DATA не кодируется.
  */
 void CAN_SendData(uint16_t cmd_code, uint8_t sequence_info, const uint8_t *data,
 		uint8_t len);

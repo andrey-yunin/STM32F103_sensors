@@ -5,7 +5,6 @@
  *      Author: andrey
  *
  * Конфигурация адреса Sensor Executor.
- * Общий механизм перенесён из Heater/Cooler.
  *
  */
 
@@ -68,7 +67,8 @@ static uint16_t CalculateChecksum(const AppConfig_t *config)
 
 /*
  * Вызывается из Init до запуска задач.
- * Обнуляет резерв, задаёт заводской NodeID и CRC.
+ * Обнуляет резерв, задаёт заводской NodeID,
+ * пустую комплектацию и CRC.
  * Flash не изменяется.
  */
 static void LoadDefaults(void)
@@ -76,9 +76,11 @@ static void LoadDefaults(void)
     memset(&g_app_config, 0, sizeof(g_app_config));
 
     g_app_config.magic = APP_CONFIG_MAGIC;
+    g_app_config.installed_sensor_mask = APP_CONFIG_SENSOR_MASK_DEFAULT;
     g_app_config.performer_id = APP_CONFIG_DEFAULT_NODE_ID;
     g_app_config.checksum = CalculateChecksum(&g_app_config);
 }
+
 
 // --- Чтение UID микроконтроллера ---
 
@@ -103,7 +105,8 @@ void AppConfig_GetMCU_UID(uint8_t *out_uid)
  * Вызывается однократно после osKernelInitialize(),
  * до запуска прикладных задач.
  *
- * Проверяются формат, CRC и принадлежность адреса Sensor.
+ * Создаёт mutex, проверяет magic, CRC, семейство NodeID
+ * и допустимость битов маски комплектации.
  * Недостоверная запись заменяется defaults только в RAM.
  * При невозможности создать mutex запуск прекращается.
  */
@@ -123,7 +126,9 @@ void AppConfig_Init(void)
     if ((flash_config->magic == APP_CONFIG_MAGIC)
         && (flash_config->checksum == CalculateChecksum(flash_config))
         && (flash_config->performer_id >= CAN_ADDR_SENSOR_BOARD_BASE)
-        && (flash_config->performer_id <= CAN_ADDR_SENSOR_BOARD_LAST)) {
+        && (flash_config->performer_id <= CAN_ADDR_SENSOR_BOARD_LAST)
+        && ((flash_config->installed_sensor_mask
+             & ~APP_CONFIG_SENSOR_MASK_ALLOWED) == 0U)) {
         memcpy(&g_app_config, flash_config, sizeof(g_app_config));
     } else {
         LoadDefaults();
@@ -134,7 +139,7 @@ void AppConfig_Init(void)
 
 /*
  * Используется из задач, не из ISR.
- * Поведение HC сохранено: при отсутствии mutex или отказе
+ * При отсутствии mutex или отказе
  * его получения возвращается заводской адрес.
  */
 uint32_t AppConfig_GetPerformerID(void)
@@ -171,6 +176,60 @@ void AppConfig_SetPerformerID(uint32_t id)
         (void)osMutexRelease(configMutex);
     }
 }
+
+// --- Чтение маски комплектации ---
+
+/*
+ * Используется из задач, не из ISR.
+ * Доступ к RAM-конфигурации защищён существующим configMutex.
+ * Поведение при недоступном mutex соответствует GetPerformerID:
+ * возвращается заводское значение.
+ */
+uint32_t AppConfig_GetInstalledSensorMask(void)
+{
+    uint32_t mask = APP_CONFIG_SENSOR_MASK_DEFAULT;
+
+    if (configMutex == NULL) {
+        return mask;
+    }
+
+    if (osMutexAcquire(configMutex, osWaitForever) == osOK) {
+        mask = g_app_config.installed_sensor_mask;
+        (void)osMutexRelease(configMutex);
+    }
+
+    return mask;
+}
+
+// --- Изменение маски комплектации в RAM ---
+
+/*
+ * Модуль принимает только биты каналов 1..20.
+ * Недопустимое значение отклоняется целиком до изменения RAM.
+ * Доступ сериализуется тем же mutex, что NodeID и Commit.
+ * GPIO и Flash функция не изменяет.
+ */
+bool AppConfig_SetInstalledSensorMask(uint32_t mask)
+{
+    if ((mask & ~APP_CONFIG_SENSOR_MASK_ALLOWED) != 0U) {
+        return false;
+    }
+
+    if (configMutex == NULL) {
+        return false;
+    }
+
+    if (osMutexAcquire(configMutex, osWaitForever) != osOK) {
+        return false;
+    }
+
+    g_app_config.installed_sensor_mask = mask;
+
+    (void)osMutexRelease(configMutex);
+
+    return true;
+}
+
 
 // --- Стирание конфигурации для заводского сброса ---
 
@@ -222,8 +281,7 @@ bool AppConfig_FactoryReset(void)
 
 /*
  * Под mutex обновляется CRC, стирается страница и записывается структура.
- * Формат 12 байт и запись словами сохранены из HC.
- *
+ * Структура занимает 16 байт и записывается четырьмя словами.
  * Unlock, Erase, Program и Lock участвуют в результате.
  * После ошибки прежняя запись может быть утрачена.
  * Независимый readback и атомарная замена записи здесь не реализованы.

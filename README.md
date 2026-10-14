@@ -7,16 +7,12 @@ Conductor.
 
 ## Current Status
 
-As of **2026-10-13**, CAN transport, persistent NodeID configuration and
-Dispatcher services F001–F007 are connected. The raw GPIO driver and mapping
-for all 20 channels are implemented. Channels 12–18 are reserved; 19 and 20
-are the water and waste inputs. NodeID is 0x90–0x9F (default 0x90), DeviceType 0x08.
-
-The unfinished installed-channel mask was removed at the user's request;
-work resumes with that feature next session. Sensor Controller and watchdog
-supervisor are not connected yet; hardware IWDG is already enabled.
-Debug builds without errors or warnings. Hardware acceptance testing has
-not been performed; domain CAN commands remain to be defined.
+As of **2026-10-14**, CAN and F001–F007 are connected. Installed-channel
+configuration supports GET 0x9022, SET 0x9023 and F003 persistence.
+SensorController_ReadRaw reads the installed inputs once; its task loop and
+CAN read commands are not connected. The user confirmed a clean build.
+Hardware acceptance is NOT RUN; watchdog supervisor is not connected.
+See [session checkpoint](readme/session_20261014.md) for decisions and open issues.
 
 ## Hardware
 
@@ -34,8 +30,7 @@ not been performed; domain CAN commands remain to be defined.
 
 All sensor GPIOs use input mode with no internal pull resistor. Optical input
 conditioning and reed-switch pull-ups are provided by the board circuitry.
-The installed-channel mask and mapping of sensor pairs to mechanisms will be
-defined in the application layer.
+The installed-channel mask defaults to zero; mixer uses channels 2/3, dispenser 5/6.
 
 | Signal | MCU pins |
 |---|---|
@@ -57,7 +52,7 @@ HAL uses TIM4 as its time base. Tasks use dynamic allocation.
 | `task_watchdog` | Realtime (48) | 128 |
 | `task_can_handle` | High (40) | 256 |
 | `task_dispatcher` | Normal (24) | 256 |
-| `task_sensor_crl` | Normal (24) | 384 |
+| `task_sensor` | Normal (24) | 384 |
 
 ## Intended System Role
 
@@ -66,9 +61,9 @@ sensor states to the Conductor. The Motion Executor performs stepper movements;
 the Conductor owns position tracking, homing, working-position maps and
 calibration offsets. Executors do not communicate directly with each other.
 
-The agreed homing procedure identifies the large disk slot using a sensor pair,
-then measures both edges using one sensor in one direction and calculates their
-midpoint. This procedure is a design decision, not an implemented feature.
+Working motion uses a step-position map followed by sensor confirmation.
+Pair-event history and limited correction are planned; initial map acquisition,
+reference-point geometry and edge-to-motion capture remain open.
 
 ## Build
 
@@ -86,7 +81,7 @@ Tools used for the verified build:
 3. Build the project. Configuration is stored in
    [STM32F103_sensors.ioc](STM32F103_sensors.ioc).
 
-Last verified skeleton size: `text=19404`, `data=16`, `bss=15344` bytes.
+Historical skeleton size (not the current build): `text=19404`, `data=16`, `bss=15344` bytes.
 This build result does not establish functional or hardware acceptance.
 
 ## Documentation

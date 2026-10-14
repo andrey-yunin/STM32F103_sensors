@@ -26,7 +26,6 @@ bool AppSafety_IsResetPending(void) {
 // --- Подготовка к сбросу ---
 
 /*
- * Механизм перенесён из HC AppSafety_PrepareReset().
  * Для Sensor аппаратного отключения выходов не требуется.
  * GPIO входов и состояние CAN-трансивера сохраняются.
  *

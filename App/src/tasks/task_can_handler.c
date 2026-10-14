@@ -43,7 +43,7 @@ static volatile CanDiagnostics_t g_can_diag;
  *
  * Source, priority и RTR аппаратной маской не проверяются.
  * Source и RTR проверяются программно; priority этой проверкой
- * не ограничивается, как в исходном механизме HC.
+ * не ограничивается.
  */
 #define CAN_FILTER_MSGTYPE_DST_MASK (0x03FFUL << 19)
 #define CAN_FILTER_IDE              (1UL << 2)
@@ -215,6 +215,16 @@ static bool CAN_IsAcceptedCommand(const CanRxFrame_t *rx_frame) {
 		return false;
 	}
 
+	/*
+	 * По протоколу DDS-240 биты 7..0 Extended CAN ID
+	 * зарезервированы и должны быть нулевыми.
+	 * Невалидный заголовок отбрасывается без ACK/NACK
+	 * и без отдельного диагностического счётчика.
+	 */
+	if ((rx_frame->header.ExtId & 0xFFU) != 0U) {
+		return false;
+	}
+
 	return true;
 }
 
@@ -292,7 +302,7 @@ void CAN_SendNack(uint16_t cmd_code, uint16_t error_code) {
 /*
  * cmd_code сохранён в API, но в DATA payload не кодируется.
  * sequence_info задаёт вызывающий обработчик команды.
- * Как в HC, длина ограничивается шестью байтами.
+ * Длина ограничивается шестью байтами.
  */
 void CAN_SendData(uint16_t cmd_code, uint8_t sequence_info, const uint8_t *data,
 		uint8_t len) {

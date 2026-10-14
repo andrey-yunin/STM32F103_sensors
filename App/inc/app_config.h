@@ -42,7 +42,7 @@
 // --- Размеры очередей общего каркаса ---
 
 /*
- * Начальные размеры перенесены из HC, единица — элемент очереди.
+ * Размеры заданы в элементах очереди.
  * RX: CAN IRQ -> CAN Handler.
  * TX: Dispatcher/домен -> CAN Handler.
  * Dispatcher: CAN Handler -> Dispatcher.

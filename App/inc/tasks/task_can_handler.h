@@ -8,7 +8,6 @@
  *
  * CAN Handler владеет запуском bxCAN, проверкой принятых кадров,
  * передачей через TX mailbox и общей транспортной диагностикой.
- * Формат структуры и API перенесены из Heater/Cooler.
  *
  */
 
@@ -114,7 +113,7 @@ void CAN_Diagnostics_RecordCanError(uint32_t hal_error, uint32_t esr);
  *
  * Допустимость NodeID проверяет вызывающий сервис F005.
  * Эта функция не изменяет RAM-конфигурацию и не записывает Flash.
- * Ошибка настройки HAL направляется в Error_Handler(), как в HC.
+ * Ошибка настройки HAL направляется в Error_Handler().
  */
 void CAN_UpdateDirectFilter(uint8_t destination);
 

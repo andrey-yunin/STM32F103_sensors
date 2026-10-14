@@ -5,7 +5,6 @@
  *      Author: andrey
  *
  * Интерфейс Dispatcher Sensor Executor.
- * Общий каркас перенесён из Heater/Cooler.
  *
  */
 

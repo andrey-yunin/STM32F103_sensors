@@ -126,6 +126,30 @@
 #define CAN_CMD_SENSOR_GET_INSTALLED_MASK  0x9022U
 #define CAN_CMD_SENSOR_SET_INSTALLED_MASK  0x9023U
 
+// --- Ресурсы позиционирования Sensor ---
+
+/*
+ * device_id команды адресует логический ресурс платы.
+ * Это не номер входа датчика и не номер GPIO.
+ * Соответствие ресурса датчикам определяется внутри Sensor.
+ */
+#define CAN_SENSOR_RESOURCE_DISPENSER_DISC  0U
+#define CAN_SENSOR_RESOURCE_MIXER_DISC      1U
+#define CAN_SENSOR_RESOURCE_REAGENT_ROTOR   2U
+#define CAN_SENSOR_RESOURCE_REACTION_ROTOR  3U
+
+/*
+ * Параметры команды поиска:
+ * data[0] — тип позиции: START или WORK.
+ * data[1] — номер рабочей позиции для WORK.
+ * data[2..4] — резерв, нули.
+ *
+ * START — стартовая позиция выбранного ресурса.
+ * WORK — рабочая позиция выбранного ресурса.
+ */
+#define CAN_SENSOR_POSITION_START  0U
+#define CAN_SENSOR_POSITION_WORK   1U
+
 // --- Общие коды NACK ---
 
 /*

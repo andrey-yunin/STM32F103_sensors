@@ -9,6 +9,7 @@
 #define INC_DRIVERS_SENSOR_INPUTS_H_
 
 #include <stdbool.h>
+#include <stdint.h>
 
 // --- Физические входы платы ---
 
@@ -61,6 +62,25 @@ typedef enum {
  */
 bool SensorInputs_ReadRaw(SensorInput_t input, bool *out_high);
 
+// --- Чтение пары физических входов ---
 
+/*
+ * Драйвер читает уровни двух разных входов после инициализации GPIO.
+ * Допускается вызов из задачи или ISR.
+ *
+ * Один порт читается общим снимком IDR.
+ * Разные порты читаются последовательно.
+ *
+ * out_pair_state:
+ *   бит 0 — HIGH на first;
+ *   бит 1 — HIGH на second.
+ * Остальные биты нулевые; полярность свет/темнота не назначается.
+ *
+ * Функция не меняет GPIO, не использует RTOS и не хранит историю.
+ * При неверных аргументах возвращает false, результат не изменяет.
+ */
+bool SensorInputs_ReadRawPair(SensorInput_t first,
+                             SensorInput_t second,
+                             uint8_t *out_pair_state);
 
 #endif /* INC_DRIVERS_SENSOR_INPUTS_H_ */

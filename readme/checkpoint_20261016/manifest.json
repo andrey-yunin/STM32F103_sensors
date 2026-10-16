@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-16",
+  "source": "DDS-240_readme/DDS-240_eko_system",
+  "purpose": "Session documentation snapshot; firmware build and BENCH not performed at close",
+  "sha256": {
+    "Sensor/SENSOR_EXECUTOR_IMPLEMENTATION_PLAN.md": "c095c529871b29e8061a848ea12d6d3debfc3911a794ac6b8dd2868057fe04db",
+    "Sensor/DISPENSER_WORK_POSITION_CALIBRATION.md": "b2cea7ef0b868503faaca9b9cd075c28e04cb2790845765185b3f69ccd32c0f5",
+    "Sensor/README.md": "4409c41a3deea1c850117066586c668244c2844eefaf9c48bc92b433db11c446",
+    "Sensor/SENSOR_FIRST_BENCH.md": "69babe806b576444dbcc9e5cc7a8b36c9cd1d388230b3e4d31167c4dbe3ad407",
+    "Sensor/DISPENSER_START_CALIBRATION.md": "01a3036b7e9c6da44425c1ede086a1d9bf8f459ee05ce5b2a1e92e51f93cf653",
+    "Sensor/NEXT_SESSION_PROMPT.md": "53159b5f7e8db4d8d1156d8cf52ed07b774f4f3c8b414666c1ff699cdc45a28c",
+    "Sensor/Technical_Assignment_20260507_Sensor_Position_Executor.md": "b7f29a94dd99300ad7ddffbc5f7ce59abfb1128cff456d83c401d437418ff976",
+    "Sensor/SENSOR_EXECUTOR_REPORT.md": "99e0c417dd108369374990a04f55d6bd1e7a6621b4d565f83455bdb0b19e432c",
+    "Sensor/SENSOR_EXECUTOR_REQUIREMENTS.md": "85640a39cf77048bac678c73d1b60eb62499d57e7fe7e8cc97eb4171472a8367",
+    "dds240_global_config.h": "7987a528179a38d662c2d63be554f922e8f1cbbb348a476b6b6ec11136bb99f9"
+  }
+}

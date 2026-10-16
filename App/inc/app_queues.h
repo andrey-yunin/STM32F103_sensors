@@ -30,10 +30,11 @@ extern osMessageQueueId_t can_tx_queueHandle;
  */
 extern osMessageQueueId_t dispatcher_queueHandle;
 
+
 /*
  * Dispatcher -> Sensor Controller.
- * Передаёт прикладные запросы владельцу состояния датчиков.
- * Тип элемента и создание очереди определяются при подключении домена.
+ * Элемент очереди: SensorCommand_t из app_config.h.
+ * Передаёт команды Дирижёра; снимков EXTI здесь нет.
  */
 extern osMessageQueueId_t sensor_queueHandle;
 
@@ -46,8 +47,6 @@ extern osMessageQueueId_t sensor_queueHandle;
  */
 extern osThreadId_t task_can_handleHandle;
 extern osThreadId_t task_dispatcherHandle;
-
-
-
+extern osThreadId_t task_sensorHandle;
 
 #endif /* INC_APP_QUEUES_H_ */

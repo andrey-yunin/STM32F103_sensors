@@ -77,6 +77,7 @@ const osThreadAttr_t task_sensor_attributes = { .name = "task_sensor",
 osMessageQueueId_t can_rx_queueHandle;
 osMessageQueueId_t can_tx_queueHandle;
 osMessageQueueId_t dispatcher_queueHandle;
+osMessageQueueId_t sensor_queueHandle;
 
 /* USER CODE END PV */
 
@@ -175,8 +176,13 @@ int main(void) {
 	dispatcher_queueHandle = osMessageQueueNew(DISPATCHER_QUEUE_LEN,
 			sizeof(ParsedCanCommand_t), NULL);
 
+	sensor_queueHandle = osMessageQueueNew(SENSOR_QUEUE_LEN,
+			sizeof(SensorCommand_t),
+			NULL);
+
 	if ((can_rx_queueHandle == NULL) || (can_tx_queueHandle == NULL)
-			|| (dispatcher_queueHandle == NULL)) {
+			|| (dispatcher_queueHandle == NULL)
+			|| (sensor_queueHandle == NULL)) {
 		Error_Handler();
 	}
 	/* USER CODE END RTOS_QUEUES */
@@ -349,13 +355,18 @@ static void MX_GPIO_Init(void) {
 			GPIO_PIN_RESET);
 
 	/*Configure GPIO pins : Opt_sens_1_Pin Opt_sens_2_Pin Opt_sens_3_Pin Opt_sens_4_Pin
-	 Opt_sens_5_Pin Opt_sens_6_Pin Opt_sens_7_Pin Opt_sens_8_Pin
-	 Opt_sens_9_Pin Opt_sens_10_Pin Opt_sens_11_Pin Opt_sens_12_Pin */
+	 Opt_sens_7_Pin Opt_sens_8_Pin Opt_sens_9_Pin Opt_sens_10_Pin
+	 Opt_sens_11_Pin Opt_sens_12_Pin */
 	GPIO_InitStruct.Pin = Opt_sens_1_Pin | Opt_sens_2_Pin | Opt_sens_3_Pin
-			| Opt_sens_4_Pin | Opt_sens_5_Pin | Opt_sens_6_Pin | Opt_sens_7_Pin
-			| Opt_sens_8_Pin | Opt_sens_9_Pin | Opt_sens_10_Pin
-			| Opt_sens_11_Pin | Opt_sens_12_Pin;
+			| Opt_sens_4_Pin | Opt_sens_7_Pin | Opt_sens_8_Pin | Opt_sens_9_Pin
+			| Opt_sens_10_Pin | Opt_sens_11_Pin | Opt_sens_12_Pin;
 	GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+	GPIO_InitStruct.Pull = GPIO_NOPULL;
+	HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+	/*Configure GPIO pins : Opt_sens_5_Pin Opt_sens_6_Pin */
+	GPIO_InitStruct.Pin = Opt_sens_5_Pin | Opt_sens_6_Pin;
+	GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING_FALLING;
 	GPIO_InitStruct.Pull = GPIO_NOPULL;
 	HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
@@ -374,6 +385,13 @@ static void MX_GPIO_Init(void) {
 	GPIO_InitStruct.Pull = GPIO_NOPULL;
 	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
 	HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+	/* EXTI interrupt init*/
+	HAL_NVIC_SetPriority(EXTI4_IRQn, 5, 0);
+	HAL_NVIC_EnableIRQ(EXTI4_IRQn);
+
+	HAL_NVIC_SetPriority(EXTI9_5_IRQn, 5, 0);
+	HAL_NVIC_EnableIRQ(EXTI9_5_IRQn);
 
 	/* USER CODE BEGIN MX_GPIO_Init_2 */
 

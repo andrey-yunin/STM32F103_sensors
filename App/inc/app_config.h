@@ -53,6 +53,7 @@
 #define CAN_RX_QUEUE_LEN     16U
 #define CAN_TX_QUEUE_LEN     32U
 #define DISPATCHER_QUEUE_LEN  8U
+#define SENSOR_QUEUE_LEN 8U
 
 // --- Флаги уведомления CAN Handler ---
 
@@ -99,5 +100,53 @@ typedef struct {
 	uint8_t data[5];
 	uint8_t data_len;
 } ParsedCanCommand_t;
+
+// --- Снимок входов при обработке EXTI ---
+
+/*
+ * Сообщение от обработчика прерывания задаче Sensor.
+ * Содержит копию считанных уровней, а не указатель на GPIO.
+ *
+ * first_channel / second_channel — логические каналы 1..20.
+ *
+ * pair_state:
+ *   бит 0 — HIGH на first_channel;
+ *   бит 1 — HIGH на second_channel.
+ *
+ * timestamp_ms — HAL_GetTick() при регистрации в ISR.
+ * Разрешение 1 мс; одинаковые отметки у разных записей допустимы.
+ * Это не аппаратно захваченное время фронта.
+ *
+ * Структура внутренняя, её расположение в памяти не задаёт
+ * формат CAN-пакета. Время циклически переполняется как uint32_t.
+ */
+typedef struct {
+	uint32_t timestamp_ms;
+	uint8_t first_channel;
+	uint8_t second_channel;
+	uint8_t pair_state;
+} SensorExtiSample_t;
+
+// --- Команда контроллеру Sensor ---
+/*
+ * Dispatcher передаёт задаче Sensor разобранную команду.
+ *
+ * cmd_code  — код операции, байты 0..1 CAN payload.
+ * device_id — локальный ресурс платы, байт 2.
+ * data      — параметры операции, байты 3..7.
+ * data_len  — число переданных байтов параметров.
+ *
+ * Значение параметров определяется кодом команды.
+ * Привязка ресурса к входам и электрическая полярность
+ * принадлежат Sensor и не задаются этой структурой.
+ *
+ * Структура внутренняя, по CAN целиком не передаётся.
+ */
+typedef struct {
+	uint16_t cmd_code;
+	uint8_t device_id;
+	uint8_t data[5];
+	uint8_t data_len;
+} SensorCommand_t;
 
 #endif /* INC_APP_CONFIG_H_ */

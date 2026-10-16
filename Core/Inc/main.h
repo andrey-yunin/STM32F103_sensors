@@ -67,8 +67,10 @@ void Error_Handler(void);
 #define Opt_sens_4_GPIO_Port GPIOA
 #define Opt_sens_5_Pin GPIO_PIN_4
 #define Opt_sens_5_GPIO_Port GPIOA
+#define Opt_sens_5_EXTI_IRQn EXTI4_IRQn
 #define Opt_sens_6_Pin GPIO_PIN_5
 #define Opt_sens_6_GPIO_Port GPIOA
+#define Opt_sens_6_EXTI_IRQn EXTI9_5_IRQn
 #define Opt_sens_7_Pin GPIO_PIN_6
 #define Opt_sens_7_GPIO_Port GPIOA
 #define Opt_sens_8_Pin GPIO_PIN_7

@@ -126,6 +126,23 @@
 #define CAN_CMD_SENSOR_GET_INSTALLED_MASK  0x9022U
 #define CAN_CMD_SENSOR_SET_INSTALLED_MASK  0x9023U
 
+// --- Поиск позиции и свежее состояние ---
+
+/*
+ * Коды соответствуют dds240_global_config.h.
+ * SEARCH: ACK -> DATA(00, готов, метки нет) -> DATA(81, найдена) -> DONE.
+ * При начальном обнаружении: ACK -> DATA(80, найдена) -> DONE.
+ * READ_STATE: ACK -> DATA(80, свежее чтение GPIO) -> DONE.
+ *
+ * DATA: [02, sequence, resource, position_type, position_number,
+ *        pair_state, found, 00].
+ * Дирижёр запускает Motion по DATA готовности, отправляет STOP по DATA
+ * обнаружения, не ожидая DONE. DONE поиска подтверждает снятие BUSY.
+ * SEARCH реализован для START дозатора. READ_STATE пока не реализован.
+ */
+#define CAN_CMD_SENSOR_SEARCH_POSITION  0x9024U
+#define CAN_CMD_SENSOR_READ_STATE       0x9025U
+
 // --- Ресурсы позиционирования Sensor ---
 
 /*
@@ -141,7 +158,7 @@
 /*
  * Параметры команды поиска:
  * data[0] — тип позиции: START или WORK.
- * data[1] — номер рабочей позиции для WORK.
+ * data[1] — 0 для START; номер позиции с 1 для WORK.
  * data[2..4] — резерв, нули.
  *
  * START — стартовая позиция выбранного ресурса.

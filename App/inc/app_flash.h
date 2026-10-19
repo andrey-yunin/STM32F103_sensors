@@ -15,7 +15,6 @@
 #ifndef INC_APP_FLASH_H_
 #define INC_APP_FLASH_H_
 
-
 #include "app_config.h"
 
 #include <stdbool.h>
@@ -45,7 +44,6 @@
 #define APP_CONFIG_SENSOR_MASK_ALLOWED  0x000FFFFFUL
 #define APP_CONFIG_SENSOR_MASK_DEFAULT  0x00000000UL
 
-
 // --- Формат конфигурации ---
 
 /*
@@ -63,11 +61,11 @@
  * Миграция прежнего 12-байтного формата не реализуется.
  */
 typedef struct {
-    uint32_t magic;
-    uint32_t installed_sensor_mask;
-    uint8_t performer_id;
-    uint8_t reserved_bytes[5];
-    uint16_t checksum;
+	uint32_t magic;
+	uint32_t installed_sensor_mask;
+	uint8_t performer_id;
+	uint8_t reserved_bytes[5];
+	uint16_t checksum;
 } AppConfig_t;
 
 // --- Идентификатор MCU ---
@@ -115,6 +113,14 @@ void AppConfig_SetPerformerID(uint32_t id);
 uint32_t AppConfig_GetInstalledSensorMask(void);
 
 /*
+ * Проверяет диапазон битов и целостность пар:
+ * миксер — каналы 2/3, дозатор — 5/6.
+ * Для каждой пары допустимы оба канала либо ни одного.
+ * Конфигурацию не изменяет, RTOS и GPIO не использует.
+ */
+bool AppConfig_IsInstalledSensorMaskValid(uint32_t mask);
+
+/*
  * Изменяет маску только в RAM под mutex.
  * Биты вне APP_CONFIG_SENSOR_MASK_ALLOWED отклоняются.
  *
@@ -123,7 +129,7 @@ uint32_t AppConfig_GetInstalledSensorMask(void);
  *         конфигурация не изменена.
  *
  * Сохранение во Flash выполняется отдельно через F003.
-  */
+ */
 bool AppConfig_SetInstalledSensorMask(uint32_t mask);
 
 // --- Сохранение конфигурации ---

@@ -10,6 +10,9 @@
 #include "device_mapping.h"
 #include "app_config.h"
 #include "app_queues.h"
+#include "tasks/task_watchdog.h"
+#include "can_protocol.h"
+#include "app_safety.h"
 #include "main.h"
 
 #include <stddef.h>
@@ -62,6 +65,28 @@ typedef struct {
  */
 static volatile SensorObservation_t sensor_observation = { .state =
 		SENSOR_OBSERVATION_IDLE };
+
+// --- Занятость поисковым заданием ---
+
+/*
+ * Изменяется только задачей Sensor.
+ * EXTI фиксирует обнаружение, но не освобождает задание:
+ * результат ещё требуется передать Дирижёру.
+ * Другие задачи могут читать признак занятости.
+ */
+static volatile bool sensor_search_busy = false;
+
+bool SensorController_IsBusy(void) {
+	return sensor_search_busy;
+}
+
+/*
+ * Завершает поисковое задание, не меняя состояние журнала.
+ * В DETECTED обработчик EXTI продолжает сохранять переходы.
+ */
+void SensorController_CompleteSearch(void) {
+	sensor_search_busy = false;
+}
 
 // --- Ошибка регистрации ---
 
@@ -148,6 +173,37 @@ bool SensorController_ReadDispenserPair(SensorExtiSample_t *out_sample) {
 	return true;
 }
 
+// --- Получение результата обнаружения ---
+
+/*
+ * Копирует initial для формирования ответа задачей Sensor.
+ * Проверка действительности и копирование защищены от EXTI.
+ * Чтение не потребляет результат и не очищает историю.
+ */
+bool SensorController_GetDetection(SensorExtiSample_t *out_sample) {
+	if (out_sample == NULL) {
+		return false;
+	}
+
+	SensorExtiSample_t sample;
+	const uint32_t primask = __get_PRIMASK();
+	__disable_irq();
+
+	const bool valid = sensor_observation.initial_valid;
+	if (valid) {
+		sample = sensor_observation.initial;
+	}
+
+	__set_PRIMASK(primask);
+
+	if (!valid) {
+		return false;
+	}
+
+	*out_sample = sample;
+	return true;
+}
+
 // --- Уведомление задачи об обнаружении ---
 
 /*
@@ -175,10 +231,10 @@ static bool SensorController_NotifyDetected(void) {
  * Память массива не обнуляется: действительны только записи
  * с индексами меньше history_count.
  */
-bool SensorController_BeginObservation(uint8_t both_light_state) {
-	if ((both_light_state > 0x03U) || (task_sensorHandle == NULL)
-			|| (osThreadGetId() != task_sensorHandle)
-			|| (sensor_observation.state != SENSOR_OBSERVATION_IDLE)) {
+bool SensorController_BeginObservation(uint8_t both_light_state,
+        SensorExtiSample_t *out_initial) {
+	if ((out_initial == NULL) || (both_light_state > 0x03U) || (task_sensorHandle == NULL)
+			|| (osThreadGetId() != task_sensorHandle) || sensor_search_busy) {
 		return false;
 	}
 
@@ -199,6 +255,7 @@ bool SensorController_BeginObservation(uint8_t both_light_state) {
 
 	sensor_both_light_state = both_light_state;
 	sensor_exti_capture_fault = false;
+	sensor_search_busy = true;
 
 	sensor_observation.history_count = 0U;
 	sensor_observation.history_overflow = false;
@@ -223,6 +280,7 @@ bool SensorController_BeginObservation(uint8_t both_light_state) {
 		return false;
 	}
 
+	*out_initial = sample;
 	return true;
 }
 
@@ -237,6 +295,7 @@ void SensorController_EndObservation(void) {
 	__disable_irq();
 
 	sensor_observation.state = SENSOR_OBSERVATION_IDLE;
+	sensor_search_busy = false;
 
 	__set_PRIMASK(primask);
 }
@@ -300,4 +359,191 @@ void SensorController_OnExti(uint16_t gpio_pin) {
 	} else {
 		sensor_observation.history_overflow = true;
 	}
+}
+
+// --- Применение комплектации ---
+
+/*
+ * Выполняется задачей Sensor после ACK от Dispatcher.
+ * Проверка BUSY и изменение маски принадлежат одной задаче.
+ * При отказе конфигурация сохраняется.
+ */
+static void SensorController_HandleSetMask(const SensorCommand_t *command) {
+    if (command->data_len < 4U) {
+        CAN_SendNack(command->cmd_code, CAN_ERR_INVALID_PARAM);
+        return;
+    }
+
+    const uint32_t mask =
+        (uint32_t) command->data[0]
+        | ((uint32_t) command->data[1] << 8U)
+        | ((uint32_t) command->data[2] << 16U)
+        | ((uint32_t) command->data[3] << 24U);
+
+    if (!AppConfig_IsInstalledSensorMaskValid(mask)) {
+        CAN_SendNack(command->cmd_code, CAN_ERR_INVALID_PARAM);
+        return;
+    }
+
+    if (SensorController_IsBusy()) {
+        CAN_SendNack(command->cmd_code, CAN_ERR_DEVICE_BUSY);
+        return;
+    }
+
+    if (!AppConfig_SetInstalledSensorMask(mask)) {
+        Error_Handler();
+        return;
+    }
+
+    CAN_SendDone(command->cmd_code, 0U);
+}
+
+// --- Ответ поиска старта дозатора ---
+
+/* Контекст принадлежит задаче Sensor и действителен, пока установлен BUSY. */
+static SensorCommand_t sensor_search_command;
+
+/*
+ * Единый payload: ресурс, тип, номер, сырые GPIO, found, резерв.
+ * Для START дозатора свет на обоих датчиках соответствует GPIO 00.
+ */
+static void SensorController_SendStartData(const SensorCommand_t *command,
+        uint8_t sequence, const SensorExtiSample_t *sample) {
+    const uint8_t data[CAN_DATA_PAYLOAD_MAX] = {
+        command->device_id, command->data[0], command->data[1],
+        sample->pair_state, (sample->pair_state == 0U) ? 1U : 0U, 0U
+    };
+    CAN_SendData(command->cmd_code, sequence, data, sizeof(data));
+}
+
+/*
+ * Этот блок реализует START дозатора; WORK и другие механизмы
+ * пока не исполняются. Проверки предшествуют изменению наблюдения.
+ */
+static void SensorController_HandleSearch(const SensorCommand_t *command) {
+    if (command->device_id != CAN_SENSOR_RESOURCE_DISPENSER_DISC) {
+        CAN_SendNack(command->cmd_code, CAN_ERR_INVALID_DEVICE_ID);
+        return;
+    }
+    if ((command->data_len != sizeof(command->data))
+            || (command->data[0] != CAN_SENSOR_POSITION_START)
+            || (command->data[1] != 0U)
+            || (command->data[2] != 0U)
+            || (command->data[3] != 0U)
+            || (command->data[4] != 0U)) {
+        CAN_SendNack(command->cmd_code, CAN_ERR_INVALID_PARAM);
+        return;
+    }
+    if (SensorController_IsBusy()) {
+        CAN_SendNack(command->cmd_code, CAN_ERR_DEVICE_BUSY);
+        return;
+    }
+
+    const uint32_t required =
+        (1UL << (SENSOR_CHANNEL_DISPENSER_HORIZONTAL_1 - 1U))
+        | (1UL << (SENSOR_CHANNEL_DISPENSER_HORIZONTAL_2 - 1U));
+    if ((AppConfig_GetInstalledSensorMask() & required) != required) {
+        CAN_SendNack(command->cmd_code, CAN_ERR_INVALID_DEVICE_ID);
+        return;
+    }
+
+    SensorExtiSample_t initial;
+    sensor_search_command = *command;
+    if (!SensorController_BeginObservation(0U, &initial)) {
+        Error_Handler();
+        return;
+    }
+
+    if (initial.pair_state == 0U) {
+        SensorController_SendStartData(command, CAN_DATA_SEQ_EOT_MASK, &initial);
+        SensorController_CompleteSearch();
+        CAN_SendDone(command->cmd_code, command->device_id);
+    } else {
+        SensorController_SendStartData(command, 0U, &initial);
+    }
+}
+
+/*
+ * Обслуживается до следующей команды. EXTI уже сохранил снимок.
+ * После снятия BUSY повторного ответа нет, журнал продолжает регистрацию.
+ */
+static void SensorController_ServiceDetection(void) {
+    if (!SensorController_IsBusy()) {
+        return;
+    }
+    SensorExtiSample_t detected;
+    if (!SensorController_GetDetection(&detected)) {
+        return;
+    }
+    SensorController_SendStartData(&sensor_search_command,
+        (uint8_t)(CAN_DATA_SEQ_EOT_MASK | 1U), &detected);
+    SensorController_CompleteSearch();
+    CAN_SendDone(sensor_search_command.cmd_code, sensor_search_command.device_id);
+}
+
+// --- Основной цикл Sensor ---
+
+/*
+ * Очередь хранит команды; флаги пробуждают по команде или обнаружению.
+ * Между командами приоритет имеет сохранённое обнаружение.
+ * Timeout используется для heartbeat, не для опроса GPIO.
+ */
+void app_start_task_sensor(void *argument) {
+    SensorCommand_t command;
+    (void) argument;
+    const uint32_t idle_wait_ticks =
+        (APP_WATCHDOG_TASK_IDLE_TIMEOUT_MS * osKernelGetTickFreq()) / 1000U;
+    if ((sensor_queueHandle == NULL) || (idle_wait_ticks == 0U)) {
+        Error_Handler();
+        return;
+    }
+    AppWatchdog_Heartbeat(APP_WDG_CLIENT_SENSOR);
+
+    for (;;) {
+        if (AppSafety_IsResetPending()) {
+            SensorController_EndObservation();
+            if (osDelay(idle_wait_ticks) != osOK) {
+                Error_Handler();
+                return;
+            }
+            AppWatchdog_Heartbeat(APP_WDG_CLIENT_SENSOR);
+            continue;
+        }
+        if (SensorController_HasExtiCaptureFault()) {
+            Error_Handler();
+            return;
+        }
+        SensorController_ServiceDetection();
+
+        const osStatus_t status = osMessageQueueGet(
+            sensor_queueHandle, &command, NULL, 0U);
+        if (status == osOK) {
+            switch (command.cmd_code) {
+            case CAN_CMD_SENSOR_SET_INSTALLED_MASK:
+                SensorController_HandleSetMask(&command);
+                break;
+            case CAN_CMD_SENSOR_SEARCH_POSITION:
+                SensorController_HandleSearch(&command);
+                break;
+            default:
+                CAN_SendNack(command.cmd_code, CAN_ERR_UNKNOWN_CMD);
+                break;
+            }
+            AppWatchdog_Heartbeat(APP_WDG_CLIENT_SENSOR);
+            continue;
+        }
+        if (status != osErrorResource) {
+            Error_Handler();
+            return;
+        }
+
+        const uint32_t flags = osThreadFlagsWait(
+            FLAG_SENSOR_COMMAND | FLAG_SENSOR_DETECTED,
+            osFlagsWaitAny, idle_wait_ticks);
+        if ((flags != osFlagsErrorTimeout) && ((flags & osFlagsError) != 0U)) {
+            Error_Handler();
+            return;
+        }
+        AppWatchdog_Heartbeat(APP_WDG_CLIENT_SENSOR);
+    }
 }

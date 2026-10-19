@@ -15,6 +15,7 @@
  */
 
 #include "tasks/task_dispatcher.h"
+#include "tasks/task_sensor_controller.h"
 #include "tasks/task_watchdog.h"
 #include "tasks/task_can_handler.h"
 
@@ -266,6 +267,34 @@ static void Dispatcher_HandleServiceCommand(const ParsedCanCommand_t *command) {
 	}
 }
 
+// --- Передача команды задаче Sensor ---
+
+/*
+ * Dispatcher уже отправил ACK.
+ * В очередь передаётся копия команды.
+ * Окончательный ответ формирует задача Sensor.
+ * При отказе очереди используется общий DEVICE_BUSY.
+ */
+static void Dispatcher_QueueSensorCommand(const ParsedCanCommand_t *command) {
+	SensorCommand_t sensor_command = { 0 };
+
+	sensor_command.cmd_code = command->cmd_code;
+	sensor_command.device_id = command->device_id;
+	sensor_command.data_len = command->data_len;
+	memcpy(sensor_command.data, command->data, sizeof(sensor_command.data));
+
+	if (osMessageQueuePut(sensor_queueHandle, &sensor_command, 0U, 0U)
+			!= osOK) {
+		CAN_Diagnostics_RecordAppQueueOverflow();
+		CAN_SendNack(command->cmd_code, CAN_ERR_DEVICE_BUSY);
+        return;
+    }
+    if ((osThreadFlagsSet(task_sensorHandle, FLAG_SENSOR_COMMAND)
+            & osFlagsError) != 0U) {
+        Error_Handler();
+    }
+}
+
 // --- Настройка комплектации Sensor ---
 
 /*
@@ -296,28 +325,28 @@ static void Dispatcher_HandleSensorConfig(const ParsedCanCommand_t *command) {
 		break;
 	}
 
-	case CAN_CMD_SENSOR_SET_INSTALLED_MASK:
-		mask = (uint32_t) command->data[0] | ((uint32_t) command->data[1] << 8U)
-				| ((uint32_t) command->data[2] << 16U)
-				| ((uint32_t) command->data[3] << 24U);
-
-		if ((mask & ~APP_CONFIG_SENSOR_MASK_ALLOWED) != 0U) {
+	case CAN_CMD_SENSOR_SET_INSTALLED_MASK: {
+		/*
+		 * Проверяем параметры до передачи в доменную очередь.
+		 * BUSY и применение маски проверит сама задача Sensor.
+		 */
+		if (command->data_len < 4U) {
 			CAN_SendNack(command->cmd_code, CAN_ERR_INVALID_PARAM);
 			return;
 		}
 
-		/*
-		 * Маска находится в допустимом диапазоне.
-		 * Отказ setter означает внутреннюю ошибку доступа
-		 * к конфигурации; успешный ответ запрещён.
-		 */
-		if (!AppConfig_SetInstalledSensorMask(mask)) {
-			Error_Handler();
+		mask = (uint32_t) command->data[0] | ((uint32_t) command->data[1] << 8U)
+				| ((uint32_t) command->data[2] << 16U)
+				| ((uint32_t) command->data[3] << 24U);
+
+		if (!AppConfig_IsInstalledSensorMaskValid(mask)) {
+			CAN_SendNack(command->cmd_code, CAN_ERR_INVALID_PARAM);
 			return;
 		}
 
-		CAN_SendDone(command->cmd_code, 0U);
+		Dispatcher_QueueSensorCommand(command);
 		break;
+	}
 
 	default:
 		CAN_SendNack(command->cmd_code, CAN_ERR_UNKNOWN_CMD);
@@ -363,6 +392,9 @@ void app_start_task_dispatcher(void *argument) {
 		} else if ((command.cmd_code == CAN_CMD_SENSOR_GET_INSTALLED_MASK)
 				|| (command.cmd_code == CAN_CMD_SENSOR_SET_INSTALLED_MASK)) {
 			Dispatcher_HandleSensorConfig(&command);
+		} else if ((command.cmd_code == CAN_CMD_SENSOR_SEARCH_POSITION)
+				|| (command.cmd_code == CAN_CMD_SENSOR_READ_STATE)) {
+			Dispatcher_QueueSensorCommand(&command);
 		} else {
 			CAN_SendNack(command.cmd_code, CAN_ERR_UNKNOWN_CMD);
 		}

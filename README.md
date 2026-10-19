@@ -7,12 +7,14 @@ Conductor.
 
 ## Current Status
 
-As of **2026-10-14**, CAN and F001–F007 are connected. Installed-channel
-configuration supports GET 0x9022, SET 0x9023 and F003 persistence.
-SensorController_ReadRaw reads the installed inputs once; its task loop and
-CAN read commands are not connected. The user confirmed a clean build.
-Hardware acceptance is NOT RUN; watchdog supervisor is not connected.
-See [session checkpoint](readme/session_20261014.md) for decisions and open issues.
+As of **2026-10-19**, CAN, Dispatcher, Sensor and watchdog tasks are connected.
+Installed-channel GET/SET (0x9022/0x9023), pair validation and F003 persistence
+are implemented. SEARCH_POSITION (0x9024) handles dispenser START only:
+raw GPIO 00 means found; detection DATA precedes DONE.
+READ_STATE (0x9025) is routed but returns UNKNOWN_CMD; implementing its fresh
+GPIO read is the next block. Other resources and WORK search remain pending.
+Debug rebuild passed with zero errors and warnings. Hardware acceptance is
+NOT RUN. See the [session handoff](readme/checkpoint_20261019/Sensor/NEXT_SESSION_PROMPT.md).
 
 ## Hardware
 

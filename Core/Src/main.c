@@ -28,6 +28,8 @@
 #include "app_queues.h"
 #include "tasks/task_can_handler.h"
 #include "tasks/task_dispatcher.h"
+#include "tasks/task_sensor_controller.h"
+#include "tasks/task_watchdog.h"
 
 /* USER CODE END Includes */
 
@@ -434,6 +436,8 @@ void start_task_can_handler(void *argument) {
 /* USER CODE END Header_start_task_watchdog */
 void start_task_watchdog(void *argument) {
 	/* USER CODE BEGIN start_task_watchdog */
+	/* Supervisor контролирует прогресс задач и обслуживает IWDG. */
+	app_start_task_watchdog(argument);
 	/* Infinite loop */
 	for (;;) {
 		osDelay(1);
@@ -468,6 +472,8 @@ void start_task_dispatcher(void *argument) {
 /* USER CODE END Header_start_task_sensor */
 void start_task_sensor(void *argument) {
 	/* USER CODE BEGIN start_task_sensor */
+	/* Прикладной цикл обслуживает команды и heartbeat Sensor. */
+	app_start_task_sensor(argument);
 	/* Infinite loop */
 	for (;;) {
 		osDelay(1);

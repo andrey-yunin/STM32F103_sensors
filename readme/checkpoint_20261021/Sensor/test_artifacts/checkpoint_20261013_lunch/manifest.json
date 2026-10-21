@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-13",
+  "scope": "Existing artifacts at lunch checkpoint; no new build during documentation update",
+  "build_evidence": "User reported clean Debug build; assistant verified Core integration and retained map symbols",
+  "size": {
+    "text": 27572,
+    "data": 16,
+    "bss": 15472
+  },
+  "bench": "NOT RUN",
+  "flash_programming": "NOT RUN",
+  "pending": [
+    "Remove leftover Cube CAN loop",
+    "Dispatcher/services",
+    "Watchdog supervisor and remaining client heartbeat integration"
+  ],
+  "sha256": {
+    "STM32F103_sensors/App/src/app_safety.c": "8f178a4079e510861816d2a90142827b53cf8130741fd2e9cddfbca729cdd6e8",
+    "STM32F103_sensors/App/src/device_mapping.c": "2135760d15169957678a3d11c3e0002d07d6aeba1c7acd13418a1d7634aac9e8",
+    "STM32F103_sensors/App/src/app_flash.c": "36ed01b3354abac4c78037eac72048daa9e7b9408c30742103ddbe77600040b1",
+    "STM32F103_sensors/App/inc/can_protocol.h": "499b750485add730e555239e673dde6f5e9a69cc52190c09db5f4910931abd35",
+    "STM32F103_sensors/App/inc/app_safety.h": "47cea31cfb44c6694933c6a810adac9019e124df04d0dd454f3e1e8fbf7c6b0b",
+    "STM32F103_sensors/App/inc/device_mapping.h": "ca25710aae2263afd2583fd8e8e416301d5c8319eaaef817429e44dd062595bc",
+    "STM32F103_sensors/App/inc/app_config.h": "2ccfa0688d131879c0563b6e767c9c1653c93fd7219dda09f51a138bbb6d663a",
+    "STM32F103_sensors/App/inc/app_flash.h": "9f76d74b9872fbbec2d7ea8e071e9b3da651a2e456e333fdccff5f4657e57312",
+    "STM32F103_sensors/App/inc/app_queues.h": "592d5f56b155a710e75d33ac0ef041dabdebbea423aa157a3227e6310e3f93d2",
+    "STM32F103_sensors/App/src/drivers/sensor_inputs.c": "0ffbdd14bc0b739c0217dd438af3ea3416d2b0d213677eafc927c6e45db4b2bc",
+    "STM32F103_sensors/App/src/tasks/task_can_handler.c": "95129b8fb236b651ce484f30bb1e39c127b4dcb5a4a97facf0c3644ddf2969a8",
+    "STM32F103_sensors/App/src/tasks/task_watchdog.c": "64ae581068fd7b86b7590e1957db89aaa01222b2868a683e05b05cce986905a7",
+    "STM32F103_sensors/App/src/tasks/task_sensor_controller.c": "f99f25bf09e9e4bc94ac6ab6059e13c40e3fa48dd751fffd70eb5b1e3a5cf2bc",
+    "STM32F103_sensors/App/src/tasks/task_dispatcher.c": "c6b1f1fb7af6348c3ae57e3b48ff8b9c0140ebec82f352df5ac93d5df5c19c60",
+    "STM32F103_sensors/App/inc/drivers/sensor_inputs.h": "6882913abb038b788a88a094d651c4cda0c7eb7954a2bdb2100ffd6b087e0da4",
+    "STM32F103_sensors/App/inc/tasks/task_sensor_controller.h": "fd26632e9416a3a0a4d77fec75ab01d4e5ae003fbc3d83d51398560170e223b8",
+    "STM32F103_sensors/App/inc/tasks/task_can_handler.h": "44c727b35ae63255f48bcca588fc98ae35d54066d98feb73cf94299f3a3ed209",
+    "STM32F103_sensors/App/inc/tasks/task_watchdog.h": "3c3b66fac689dafdc83096e2b474c86893412e44d9d28575f751bdb98055e87c",
+    "STM32F103_sensors/App/inc/tasks/task_dispatcher.h": "4ac8a443514242a8d1a8fda3bd5f841c6e4c9728d6afa50449cac872566ff2a9",
+    "STM32F103_sensors/Core/Src/main.c": "c2d3ee97c1bcb7a968a29952843a06053d8556f122930e299d43aab80088b371",
+    "STM32F103_sensors/Core/Src/stm32f1xx_it.c": "65eaa754cd2e1d3bcfb675285be964caec44d398bd24c9ad8444a6999125cc45",
+    "STM32F103_sensors/Core/Inc/FreeRTOSConfig.h": "91d3c0ab6e8c41ec994e378c2b6fe7bfd3c2e6c843643baa8c38e21efc718177",
+    "STM32F103_sensors/Core/Inc/stm32f1xx_hal_conf.h": "040486be3edc31da46f81bb419e5162ad4ed4877173bc9ebe86173496eef4e73",
+    "STM32F103_sensors/STM32F103_sensors.ioc": "119ac10220fbe99506c2c515f3800ba08e0dd0061f18baa1f5fe63a32155ee11",
+    "STM32F103_sensors/STM32F103C8TX_FLASH.ld": "5d31d9d4ee786f14a741954664231be9c7d0ef0d56ec072a9b877eb7813d886e",
+    "STM32F103_sensors/.cproject": "958cacc5a3027cdf94e574f6375856573c3af8306402d48837e3e1a2227a8887",
+    "STM32F103_sensors/Debug/STM32F103_sensors.elf": "4bf79381763ca7d6b4dc1650a4429fe6bbee825adb3a7f1af2d933b26919e9f3",
+    "STM32F103_sensors/Debug/STM32F103_sensors.map": "990af2c9dbb05899d4027cac72f7641f5acf87a463833fc19291f0961118c066"
+  }
+}

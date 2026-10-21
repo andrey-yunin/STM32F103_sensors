@@ -7,14 +7,16 @@ Conductor.
 
 ## Current Status
 
-As of **2026-10-19**, CAN, Dispatcher, Sensor and watchdog tasks are connected.
-Installed-channel GET/SET (0x9022/0x9023), pair validation and F003 persistence
-are implemented. SEARCH_POSITION (0x9024) handles dispenser START only:
-raw GPIO 00 means found; detection DATA precedes DONE.
-READ_STATE (0x9025) is routed but returns UNKNOWN_CMD; implementing its fresh
-GPIO read is the next block. Other resources and WORK search remain pending.
-Debug rebuild passed with zero errors and warnings. Hardware acceptance is
-NOT RUN. See the [session handoff](readme/checkpoint_20261019/Sensor/NEXT_SESSION_PROMPT.md).
+As of **2026-10-21**, READ_STATE (0x9025) reads fresh dispenser START GPIO
+and returns DATA + DONE without changing search/history. SEARCH_POSITION
+(0x9024), installed-mask GET/SET and F003 persistence remain implemented.
+Other resources and WORK positioning remain pending.
+Full Debug rebuild: zero errors/warnings; text=34964, data=16, bss=15808.
+Studio-01 confirms identity, UID, F007 and mask read within its recorded scope;
+optical input acceptance remains pending. The next session resumes OPB880T51Z
+connection and optical switching checks.
+See the [session checkpoint](readme/checkpoint_20261021/Sensor/NEXT_SESSION_PROMPT.md)
+and [verification register](readme/checkpoint_20261021/Sensor/SENSOR_VERIFICATION_REGISTER.csv).
 
 ## Hardware
 

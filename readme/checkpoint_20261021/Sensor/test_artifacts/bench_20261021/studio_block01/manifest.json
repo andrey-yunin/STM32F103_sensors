@@ -1,0 +1,135 @@
+{
+  "source": "service_studio/logs/can_bus_log_auto.md",
+  "source_sha256": "21ce505ee30898c9765020ae4d9b5f780f8049f4c4997fbc224c8c0ab03e6cbc",
+  "method": "Exact original Markdown log rows selected by request timestamp and Sensor source/destination; no response repair or synthesized frames",
+  "mcu_image_sha256": null,
+  "ui_confirmation": "User confirmed identity/UID/mask/18 health metrics match the observed CAN data; GPIO remains unknown",
+  "captures": {
+    "F001": {
+      "file": "F001_original_rows.md",
+      "sha256": "2e1a5723388a6ab2d3a5bcea521c6e528cf4a36de5653a6630e2687674a67e5c",
+      "source_line_numbers": [
+        4584,
+        4587,
+        4595,
+        4596,
+        4597,
+        4599
+      ],
+      "request_timestamp": "1792570619.100685",
+      "frame_count": 6,
+      "data_sequences": [
+        0,
+        1,
+        130
+      ],
+      "device_type": 8,
+      "firmware": "1.0",
+      "capacity": 20,
+      "uid": "35FF70063354423536481551"
+    },
+    "F004": {
+      "file": "F004_original_rows.md",
+      "sha256": "a1629058d0be582c1380aed4e77fe0a711581d11ee6ebc970bad8473247f31a0",
+      "source_line_numbers": [
+        317,
+        320,
+        327,
+        328,
+        329
+      ],
+      "request_timestamp": "1792567289.563830",
+      "frame_count": 5,
+      "data_sequences": [
+        0,
+        129
+      ],
+      "uid": "35FF70063354423536481551"
+    },
+    "F007": {
+      "file": "F007_original_rows.md",
+      "sha256": "03c23a31a94d18c8894c2bc63568d28f342bacb959440c99a619d03b82bf9ec4",
+      "source_line_numbers": [
+        4602,
+        4603,
+        4604,
+        4605,
+        4606,
+        4607,
+        4608,
+        4609,
+        4610,
+        4611,
+        4612,
+        4613,
+        4614,
+        4615,
+        4616,
+        4617,
+        4618,
+        4619,
+        4620,
+        4621,
+        4622
+      ],
+      "request_timestamp": "1792570646.327968",
+      "frame_count": 21,
+      "data_sequences": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "metrics": {
+        "1": 103,
+        "2": 1854,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0
+      }
+    },
+    "9022": {
+      "file": "9022_original_rows.md",
+      "sha256": "444a42b16a6dd82929a274f72212e607bb7cb09e389b8822ed19a54477a955e3",
+      "source_line_numbers": [
+        4628,
+        4629,
+        4630,
+        4631
+      ],
+      "request_timestamp": "1792570698.688830",
+      "frame_count": 4,
+      "data_sequences": [
+        128
+      ],
+      "installed_mask": 0
+    }
+  }
+}

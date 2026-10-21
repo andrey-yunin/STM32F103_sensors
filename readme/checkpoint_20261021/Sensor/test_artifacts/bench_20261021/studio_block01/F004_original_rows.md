@@ -1,0 +1,5 @@
+| 1792567289.563830 | RX | 0 | COMMAND | N/A | N/A | 0xF004 | SRV_GET_UID | SERVICE | N/A | N/A | 0x10 | 0x90 | 0x00 | `0x00901000` | 8 | `04 F0 00 00 00 00 00 00` | COMMAND command=0xF004 SRV_GET_UID dst=0x90 src=0x10 |
+| 1792567289.564172 | RX | 1 | ACK | N/A | N/A | 0xF004 | SRV_GET_UID | SERVICE | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x05109000` | 8 | `04 F0 00 00 00 00 00 00` | ACK command=0xF004 SRV_GET_UID src=0x90 |
+| 1792567289.565167 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 00 35 FF 70 06 33 54` | DATA seq=0x00 src=0x90 |
+| 1792567289.565287 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 81 42 35 36 48 15 51` | DATA seq=0x81 src=0x90 |
+| 1792567289.565366 | RX | 1 | DONE | 0x01 | DONE | 0xF004 | SRV_GET_UID | SERVICE | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `01 04 F0 00 00 00 00 00` | DONE command=0xF004 SRV_GET_UID src=0x90 |

@@ -1,0 +1,1 @@
+REPRODUCED: failed mutex acquire -> mask getter returns 0 instead of stored 0x36; NodeID getter returns 0x90 instead of stored 0x91; void NodeID setter leaves RAM unchanged without reporting failure. Mask setter reports false. Injected API-return behavior only, not real RTOS failure evidence.

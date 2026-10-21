@@ -1,5 +1,18 @@
 # STM32F103_sensors Внутренняя документация
 
+Текущий checkpoint на конец 21.10.2026:
+[точка продолжения](checkpoint_20261021/Sensor/NEXT_SESSION_PROMPT.md),
+[отчёт](checkpoint_20261021/Sensor/SENSOR_EXECUTOR_REPORT.md),
+[manifest и сборка](checkpoint_20261021/manifest.json).
+READ_STATE START реализован; полная Debug-сборка PASS, 0 errors/warnings.
+Оптические проверки отложены пользователем до завтра. Записи ниже исторические.
+
+Программа испытаний от 21.10.2026:
+[полный план](../../DDS-240_readme/DDS-240_eko_system/Sensor/SENSOR_EXECUTOR_TEST_PLAN.md)
+и [реестр 66 проверок](../../DDS-240_readme/DDS-240_eko_system/Sensor/SENSOR_VERIFICATION_REGISTER.csv).
+READ_STATE START дозатора внесён и собран пользователем; F007 имеет
+частичное подтверждение обмена. Историческое описание ниже сохранено.
+
 Актуальное состояние на конец 19.10.2026: SEARCH_POSITION реализован для
 START дозатора, сырые GPIO 00 означают обнаружение. Все четыре задачи
 подключены; Debug собирается без ошибок и предупреждений. READ_STATE

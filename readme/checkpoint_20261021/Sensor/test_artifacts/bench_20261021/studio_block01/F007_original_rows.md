@@ -1,0 +1,21 @@
+| 1792570646.327968 | TX | 0 | COMMAND | N/A | N/A | 0xF007 | SRV_GET_STATUS | SERVICE | N/A | N/A | 0x10 | 0x90 | 0x00 | `0x00901000` | 8 | `07 F0 00 00 00 00 00 00` | COMMAND command=0xF007 SRV_GET_STATUS dst=0x90 src=0x10 |
+| 1792570646.328434 | RX | 1 | ACK | N/A | N/A | 0xF007 | SRV_GET_STATUS | SERVICE | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x05109000` | 8 | `07 F0 00 00 00 00 00 00` | ACK command=0xF007 SRV_GET_STATUS src=0x90 |
+| 1792570646.328499 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 01 00 67 00 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.328650 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 02 00 3E 07 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.328812 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 03 00 00 00 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.328961 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 04 00 00 00 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.329088 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 05 00 00 00 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.329313 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 06 00 00 00 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.329460 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 07 00 00 00 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.329535 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 08 00 00 00 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.329707 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 09 00 00 00 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.329832 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 0A 00 00 00 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.329982 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 0B 00 00 00 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.330107 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 0C 00 00 00 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.330257 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 0D 00 00 00 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.330407 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 0E 00 00 00 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.330532 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 0F 00 00 00 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.330707 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 10 00 00 00 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.330845 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 11 00 00 00 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.330982 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 80 12 00 00 00 00 00` | DATA seq=0x80 src=0x90 |
+| 1792570646.331132 | RX | 1 | DONE | 0x01 | DONE | 0xF007 | SRV_GET_STATUS | SERVICE | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `01 07 F0 00 00 00 00 00` | DONE command=0xF007 SRV_GET_STATUS src=0x90 |

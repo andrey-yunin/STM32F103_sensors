@@ -1,0 +1,27 @@
+Source: user-provided Studio trace in this conversation, 2026-10-21.
+This is the unmodified text of the supplied trace, not a raw CAN payload capture.
+No metric values, frame IDs, MCU image hash, or independent timing evidence were supplied.
+
+[10:40:53] TX: cmd=0xF007 ch=0 param=0
+[10:40:53] TX: COMMAND command=0xF007 SRV_GET_STATUS dst=0x90 src=0x10
+[10:40:53] RX: ACK command=0xF007 SRV_GET_STATUS src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DATA seq=0x80 src=0x90
+[10:40:53] RX: DONE command=0xF007 SRV_GET_STATUS src=0x90
+[10:40:53] DONE

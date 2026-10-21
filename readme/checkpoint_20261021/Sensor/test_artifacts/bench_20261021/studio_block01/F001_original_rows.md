@@ -1,0 +1,6 @@
+| 1792570619.100685 | TX | 0 | COMMAND | N/A | N/A | 0xF001 | SRV_GET_DEVICE_INFO | SERVICE | N/A | N/A | 0x10 | 0x00 | 0x00 | `0x00001000` | 8 | `01 F0 00 00 00 00 00 00` | COMMAND command=0xF001 SRV_GET_DEVICE_INFO dst=0x00 src=0x10 |
+| 1792570619.101285 | RX | 1 | ACK | N/A | N/A | 0xF001 | SRV_GET_DEVICE_INFO | SERVICE | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x05109000` | 8 | `01 F0 00 00 00 00 00 00` | ACK command=0xF001 SRV_GET_DEVICE_INFO src=0x90 |
+| 1792570619.102334 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 00 08 01 00 14 35 FF` | DATA seq=0x00 src=0x90 |
+| 1792570619.102484 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 01 70 06 33 54 42 35` | DATA seq=0x01 src=0x90 |
+| 1792570619.102633 | RX | 1 | DATA | 0x02 | DATA | not present | not present | not present | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `02 82 36 48 15 51 00 00` | DATA seq=0x82 src=0x90 |
+| 1792570619.102937 | RX | 1 | DONE | 0x01 | DONE | 0xF001 | SRV_GET_DEVICE_INFO | SERVICE | N/A | N/A | 0x90 | 0x10 | 0x00 | `0x07109000` | 8 | `01 01 F0 00 00 00 00 00` | DONE command=0xF001 SRV_GET_DEVICE_INFO src=0x90 |

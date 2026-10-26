@@ -138,7 +138,9 @@
  *        pair_state, found, 00].
  * Дирижёр запускает Motion по DATA готовности, отправляет STOP по DATA
  * обнаружения, не ожидая DONE. DONE поиска подтверждает снятие BUSY.
- * SEARCH реализован для START дозатора. READ_STATE пока не реализован.
+ * SEARCH и READ_STATE реализованы для START дозатора.
+ * При переполнении истории READ_STATE: ACK -> NACK HISTORY_OVERFLOW,
+ * без DATA/DONE; история и признак отказа сохраняются до нового SEARCH.
  */
 #define CAN_CMD_SENSOR_SEARCH_POSITION  0x9024U
 #define CAN_CMD_SENSOR_READ_STATE       0x9025U
@@ -180,6 +182,15 @@
 #define CAN_ERR_INVALID_KEY           0x0004U
 #define CAN_ERR_FLASH_WRITE           0x0005U
 #define CAN_ERR_INVALID_PARAM         0x0006U
+
+// --- Доменные ошибки Sensor ---
+
+/*
+ * Уникальный код зарегистрирован в dds240_global_config.h.
+ * История одной метки переполнена и непригодна для выбора коррекции.
+ * Ошибка возвращается в NACK активного READ_STATE, не вне транзакции.
+ */
+#define CAN_ERR_SENSOR_HISTORY_OVERFLOW 0xE900U
 
 // --- Общие метрики F007 GET_STATUS ---
 

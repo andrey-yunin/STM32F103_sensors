@@ -7,16 +7,23 @@ Conductor.
 
 ## Current Status
 
-As of **2026-10-21**, READ_STATE (0x9025) reads fresh dispenser START GPIO
-and returns DATA + DONE without changing search/history. SEARCH_POSITION
-(0x9024), installed-mask GET/SET and F003 persistence remain implemented.
-Other resources and WORK positioning remain pending.
-Full Debug rebuild: zero errors/warnings; text=34964, data=16, bss=15808.
-Studio-01 confirms identity, UID, F007 and mask read within its recorded scope;
-optical input acceptance remains pending. The next session resumes OPB880T51Z
-connection and optical switching checks.
-See the [session checkpoint](readme/checkpoint_20261021/Sensor/NEXT_SESSION_PROMPT.md)
-and [verification register](readme/checkpoint_20261021/Sensor/SENSOR_VERIFICATION_REGISTER.csv).
+As of **2026-10-26**, dispenser START SEARCH_POSITION (0x9024), READ_STATE
+(0x9025), installed-mask GET/SET and F003 persistence are implemented.
+READ returns domain NACK **0xE900** on observation-history overflow;
+otherwise it returns fresh DATA + DONE. Fault persistence and recovery by a
+new SEARCH were verified on the board. Other resources and WORK remain pending.
+
+Full Debug rebuild: zero errors/warnings; text=35028, data=16, bss=15808.
+Program sections read from the MCU match the local ELF. NodeID 0x90 and mask
+0x30 were restored after RAM/Flash configuration tests. Full acceptance remains
+incomplete; completed checks and remaining criteria are listed separately.
+
+The next session on **2026-10-27** resumes **R01**: EXTI can still record after
+PrepareReset before the Sensor task wakes. The proposed reset-pending guard
+passes a host check but **has not been applied to firmware**.
+Use the existing [quick start](readme/QUICK_START.md) and linked shared test plan,
+report and register. The [2026-10-21 checkpoint](readme/checkpoint_20261021/Sensor/NEXT_SESSION_PROMPT.md)
+is historical and does not describe the current image.
 
 ## Hardware
 

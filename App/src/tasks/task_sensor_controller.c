@@ -467,6 +467,8 @@ static void SensorController_HandleSearch(const SensorCommand_t *command) {
  * Выполняется задачей Sensor после ACK от Dispatcher.
  * Проверяет запрос и комплектацию, читает GPIO заново.
  * Возвращает состояние пары и признак выполнения условия START.
+ * Переполнение истории наблюдения завершает READ_STATE доменным NACK,
+ * без успешного DATA/DONE. Проверки параметров и комплектации приоритетны.
  *
  * Поиск, BUSY и сохранённую историю не изменяет.
  * Текущий блок поддерживает только START дозатора.
@@ -496,7 +498,24 @@ static void SensorController_HandleReadState(const SensorCommand_t *command) {
 
 	SensorExtiSample_t current;
 
-	if (!SensorController_ReadDispenserPair(&current)) {
+	/*
+	 * Состояние GPIO и признак неисправности относятся к одному чтению:
+	 * EXTI не может изменить журнал между проверкой overflow и снимком.
+	 * CAN вызывается после восстановления исходного PRIMASK.
+	 * Чтение не снимает отказ и не очищает сохранённую историю.
+	 */
+	const uint32_t primask = __get_PRIMASK();
+	__disable_irq();
+	const bool history_overflow = sensor_observation.history_overflow;
+	const bool read_ok = SensorController_ReadDispenserPair(&current);
+	__set_PRIMASK(primask);
+
+	if (history_overflow) {
+		CAN_SendNack(command->cmd_code, CAN_ERR_SENSOR_HISTORY_OVERFLOW);
+		return;
+	}
+
+	if (!read_ok) {
 		Error_Handler();
 		return;
 	}

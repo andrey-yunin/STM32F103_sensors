@@ -1,5 +1,18 @@
 # STM32F103_sensors Внутренняя документация
 
+Актуальное продолжение на27.10.2026 — в существующем
+[QUICK_START.md](QUICK_START.md) и общей
+[точке Sensor](../../DDS-240_readme/DDS-240_eko_system/Sensor/NEXT_SESSION_PROMPT.md).
+Следующий блок R01: запрет EXTI-регистрации после PrepareReset;
+кандидат HOST PASS, но guard в firmware ещё не внесён. Проверенный образ26.10:
+Debug35028/16/15808, секции MCU совпали с ELF. E900/READ при overflow реализован
+и проверен на плате; закрытые проверки не повторять без основания.
+[Действующий план с чекбоксами](../../DDS-240_readme/DDS-240_eko_system/Sensor/SENSOR_EXECUTOR_TEST_PLAN.md)
+и [основной отчёт](../../DDS-240_readme/DDS-240_eko_system/Sensor/SENSOR_EXECUTOR_REPORT.md)
+ведутся в общей документации. NodeID90/маска30 восстановлены.
+
+## Исторические checkpoint21.10 и более ранние
+
 Текущий checkpoint на конец 21.10.2026:
 [точка продолжения](checkpoint_20261021/Sensor/NEXT_SESSION_PROMPT.md),
 [отчёт](checkpoint_20261021/Sensor/SENSOR_EXECUTOR_REPORT.md),

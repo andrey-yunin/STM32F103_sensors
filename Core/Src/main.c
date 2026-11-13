@@ -70,6 +70,12 @@ osThreadId_t task_sensorHandle;
 const osThreadAttr_t task_sensor_attributes = { .name = "task_sensor",
 		.stack_size = 384 * 4, .priority = (osPriority_t) osPriorityNormal, };
 /* USER CODE BEGIN PV */
+/*
+ * Снимок причины последнего запуска для диагностики через ST-Link.
+ * Заполняется один раз в main до HAL_Init; затем приложение его не меняет.
+ * Это RAM-снимок текущего запуска, а не журнал предыдущих сбросов.
+ */
+volatile uint32_t g_app_reset_csr = 0U;
 
 // --- Очереди общего CAN-каркаса ---
 /*
@@ -109,6 +115,14 @@ void start_task_sensor(void *argument);
 int main(void) {
 
 	/* USER CODE BEGIN 1 */
+
+	/*
+	 * Сначала сохраняем RCC_CSR, затем очищаем sticky-флаги reset.
+	 * Следующий запуск получит признаки нового сброса без накопленных старых.
+	 * Снимок читается отладчиком без остановки CPU; Flash и RTOS не используются.
+	 */
+	g_app_reset_csr = RCC->CSR;
+	__HAL_RCC_CLEAR_RESET_FLAGS();
 
 	/* USER CODE END 1 */
 

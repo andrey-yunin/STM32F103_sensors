@@ -28,8 +28,7 @@
  * проверка каждые 500 мс, отказ после двух последовательных
  * проверок без прогресса одного клиента.
  */
-#define APP_WATCHDOG_SUPERVISOR_PERIOD_MS 500U
-#define APP_WATCHDOG_MAX_MISSED_CHECKS    2U
+#define APP_WATCHDOG_SUPERVISOR_PERIOD_MS 1000U
 
 // --- Клиенты watchdog ---
 

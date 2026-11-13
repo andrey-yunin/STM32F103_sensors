@@ -116,3 +116,14 @@ Ecosystem rollout of the LLD reference implementation (DDS-240_ECOSYSTEM_STANDAR
 - Same pass: unified `CAN_ConfigureFilterBank(bank, destination, msg_type)` signature.
 
 Debug build PASS: text 35428 / data 16 / bss 15816, 0 warnings. BENCH NOT RUN (bus-off injection, overrun flood).
+
+## 2026-11-13 — Watchdog aligned to the shared profile (WD-01)
+
+- `task_watchdog.h`: supervisor period 500 → **1000 ms**, `APP_WATCHDOG_MAX_MISSED_CHECKS` removed;
+  idle timeout stays 500 ms.
+- `task_watchdog.c`: `AppWatchdog_AllClientsHealthy(previous, missed)` replaced by
+  `AppWatchdog_AllClientsProgressed(previous)` — every client must advance in every period,
+  `missed[]` removed; on loss of progress `Error_Handler()` runs the terminal path.
+- Supervisor priority was already `osPriorityRealtime` (48), above CAN (40).
+
+Debug build PASS: text 35380 / data 16 / bss 15816, 0 warnings. BENCH NOT RUN (watchdog progress loss).

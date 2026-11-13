@@ -34,6 +34,10 @@ extern CAN_HandleTypeDef hcan;
  * Внешние модули получают копию через GetSnapshot().
  */
 static volatile CanDiagnostics_t g_can_diag;
+	// --- Восстановление после bus-off (DDS-240 §2.6) ---
+	static uint32_t s_busoff_window_tick;
+	static uint8_t s_busoff_restarts;
+
 
 // --- Аппаратные фильтры bxCAN ---
 
@@ -53,7 +57,7 @@ static volatile CanDiagnostics_t g_can_diag;
  * Оба банка направляют принятые кадры в FIFO0.
  * При отказе HAL запуск прекращается через Error_Handler().
  */
-static void CAN_ConfigureFilterBank(uint8_t bank, uint8_t destination) {
+static void CAN_ConfigureFilterBank(uint8_t bank, uint8_t destination, uint8_t msg_type) {
 	CAN_FilterTypeDef filter_config;
 	uint32_t filter_id;
 	uint32_t filter_mask;
@@ -61,7 +65,7 @@ static void CAN_ConfigureFilterBank(uint8_t bank, uint8_t destination) {
 
 	memset(&filter_config, 0, sizeof(filter_config));
 
-	filter_id = CAN_BUILD_ID(0U, CAN_MSG_TYPE_COMMAND, destination, 0U);
+	filter_id = CAN_BUILD_ID(0U, msg_type, destination, 0U);
 	filter_reg = (filter_id << 3) | CAN_FILTER_IDE;
 	filter_mask = CAN_FILTER_MSGTYPE_DST_MASK | CAN_FILTER_IDE;
 
@@ -87,7 +91,7 @@ static void CAN_ConfigureFilterBank(uint8_t bank, uint8_t destination) {
  * Broadcast bank 0 сохраняется.
  */
 void CAN_UpdateDirectFilter(uint8_t destination) {
-	CAN_ConfigureFilterBank(1U, destination);
+	CAN_ConfigureFilterBank(1U, destination, CAN_MSG_TYPE_COMMAND);
 }
 
 // --- Постановка ответа в TX-очередь ---
@@ -97,6 +101,47 @@ void CAN_UpdateDirectFilter(uint8_t destination) {
  * После успешной постановки пробуждает CAN Handler.
  * При отказе учитывает потерю; напрямую в mailbox не пишет.
  */
+static void CAN_RecoverFromBusOff(void) {
+	const uint32_t now = osKernelGetTickCount();
+
+	if ((now - s_busoff_window_tick) > pdMS_TO_TICKS(10000U)) {
+		s_busoff_window_tick = now;
+		s_busoff_restarts = 0U;
+	}
+
+	// Лимит 3 рестарта за 10 с: далее отказ считается неустранимым.
+	if (++s_busoff_restarts > 3U) {
+		Error_Handler();
+	}
+
+	osDelay(100U);
+	AppWatchdog_Heartbeat(APP_WDG_CLIENT_CAN);
+
+	if (HAL_CAN_Stop(&hcan) != HAL_OK) {
+		Error_Handler();
+	}
+
+	CAN_ConfigureFilterBank(0U, CAN_ADDR_BROADCAST, CAN_MSG_TYPE_COMMAND);
+	CAN_ConfigureFilterBank(1U, (uint8_t) AppConfig_GetPerformerID(),
+			CAN_MSG_TYPE_COMMAND);
+
+	if (HAL_CAN_Start(&hcan) != HAL_OK) {
+		Error_Handler();
+	}
+
+	if (HAL_CAN_ActivateNotification(&hcan,
+	CAN_IT_RX_FIFO0_MSG_PENDING |
+	CAN_IT_RX_FIFO0_FULL |
+	CAN_IT_RX_FIFO0_OVERRUN |
+	CAN_IT_ERROR_WARNING |
+	CAN_IT_ERROR_PASSIVE |
+	CAN_IT_BUSOFF |
+	CAN_IT_LAST_ERROR_CODE |
+	CAN_IT_ERROR) != HAL_OK) {
+		Error_Handler();
+	}
+}
+
 static void CAN_QueueTxFrame(const CanTxFrame_t *tx_frame) {
 	if (tx_frame == NULL) {
 		return;
@@ -376,8 +421,8 @@ void app_start_task_can_handler(void *argument) {
 
 	(void) argument;
 
-	CAN_ConfigureFilterBank(0U, CAN_ADDR_BROADCAST);
-	CAN_ConfigureFilterBank(1U, (uint8_t) AppConfig_GetPerformerID());
+	CAN_ConfigureFilterBank(0U, CAN_ADDR_BROADCAST, CAN_MSG_TYPE_COMMAND);
+	CAN_ConfigureFilterBank(1U, (uint8_t) AppConfig_GetPerformerID(), CAN_MSG_TYPE_COMMAND);
 
 	if (HAL_CAN_Start(&hcan) != HAL_OK) {
 		Error_Handler();
@@ -417,7 +462,7 @@ void app_start_task_can_handler(void *argument) {
 		 * Ошибки ожидания heartbeat не обновляют.
 		 */
 		flags = osThreadFlagsWait(
-		FLAG_CAN_RX | FLAG_CAN_TX,
+		FLAG_CAN_RX | FLAG_CAN_TX | FLAG_CAN_BUSOFF,
 		osFlagsWaitAny, idle_wait_ticks);
 
 		if (flags == osFlagsErrorTimeout) {
@@ -432,6 +477,10 @@ void app_start_task_can_handler(void *argument) {
 		AppWatchdog_Heartbeat(APP_WDG_CLIENT_CAN);
 
 		// --- RX: проверка и передача команды Dispatcher ---
+
+		if ((flags & FLAG_CAN_BUSOFF) != 0U) {
+			CAN_RecoverFromBusOff();
+		}
 
 		if ((flags & FLAG_CAN_RX) != 0U) {
 			while (osMessageQueueGet(can_rx_queueHandle, &rx_frame, NULL, 0U)

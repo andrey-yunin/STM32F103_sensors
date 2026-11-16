@@ -131,3 +131,15 @@ Debug build PASS: text 35380 / data 16 / bss 15816, 0 warnings. BENCH NOT RUN (w
 ## 2026-11-13 — Reset cause capture (LU-04.4, scope A)
 
 `RCC->CSR` is captured at boot into `volatile uint32_t g_app_reset_csr` (USER CODE PV) and the sticky reset flags are cleared before `HAL_Init()`, matching the Heater/Cooler pattern. The value is available to the debugger only; exporting it over CAN is backlog. Build PASS: text 35412 / data 16 / bss 15824, 0 warnings.
+
+## 2026-11-16 — Safe-state hook added
+
+- `AppSafety_AllOff()` added to `App/inc/app_safety.h` / `App/src/app_safety.c`:
+  disables `EXTI4_IRQn` and `EXTI9_5_IRQn`, so the sensor domain stops initiating
+  event processing.
+- Indicator LEDs are deliberately left alone: they are a diagnostic output, not a
+  load (standard §2.5.1.0). `STB` stays active, keeping the CAN transceiver alive.
+- Called from `AppSafety_PrepareReset()`, `Error_Handler()` and all four fault
+  handlers, matching the other executors.
+- Debug: 0 errors, 0 warnings; `text=35604 / data=16 / bss=15824`.
+  Firmware not flashed; BENCH NOT RUN.

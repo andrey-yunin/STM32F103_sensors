@@ -25,6 +25,7 @@
 
 #include "app_config.h"
 #include "app_flash.h"
+#include "app_safety.h"
 #include "app_queues.h"
 #include "tasks/task_can_handler.h"
 #include "tasks/task_dispatcher.h"
@@ -523,6 +524,7 @@ void Error_Handler(void) {
 	/* USER CODE BEGIN Error_Handler_Debug */
 	/* User can add his own implementation to report the HAL error return state */
 	__disable_irq();
+	AppSafety_AllOff();
 	while (1) {
 	}
 	/* USER CODE END Error_Handler_Debug */

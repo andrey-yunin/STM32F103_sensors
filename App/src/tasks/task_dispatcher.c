@@ -36,8 +36,8 @@
  * Занятость адреса другой платой здесь не проверяется.
  */
 static bool Dispatcher_IsValidNodeId(uint8_t node_id) {
-	return (node_id >= CAN_ADDR_SENSOR_BOARD_BASE)
-			&& (node_id <= CAN_ADDR_SENSOR_BOARD_LAST);
+	return (node_id >= CAN_NODE_ID_MIN)
+			&& (node_id <= CAN_NODE_ID_MAX);
 }
 
 /* Magic Key передаётся младшим байтом вперёд. */

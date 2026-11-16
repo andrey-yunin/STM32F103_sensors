@@ -143,3 +143,14 @@ Debug build PASS: text 35380 / data 16 / bss 15816, 0 warnings. BENCH NOT RUN (w
   handlers, matching the other executors.
 - Debug: 0 errors, 0 warnings; `text=35604 / data=16 / bss=15824`.
   Firmware not flashed; BENCH NOT RUN.
+
+## 2026-11-16 — Семейный диапазон NodeID в F005
+
+Адресация приведена к канону `dds240_global_config.h`: границы семейства `0x90..0x9F` заданы в
+`App/inc/app_config.h` как `CAN_NODE_ID / CAN_NODE_ID_MIN / CAN_NODE_ID_MAX`; макросы
+`CAN_DYNAMIC_NODE_ID_MIN/MAX` удалены из `can_protocol.h`; валидация F005 и
+`AppConfig_IsValidNodeId` сравнивают только с семейными границами вместо общей формы
+«0x02..0x7F, кроме 0x10», которая расходилась с фактическим разбиением адресов.
+
+Debug-сборка PASS: text 35604 / data 16 / bss 15824, 0 ошибок, 0 предупреждений.
+Прошивка не выполнялась, BENCH NOT RUN.

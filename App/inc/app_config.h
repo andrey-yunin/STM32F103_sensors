@@ -26,6 +26,13 @@
 #define FW_REV_MINOR 0x00U
 #define FW_REV_PATCH 0x00U
 
+// --- Идентификация на шине CAN ---
+// NodeID по умолчанию — младший адрес семейства (dds240_global_config.h).
+#define CAN_NODE_ID                 0x90
+// Семейство Sensors на шине: 0x90..0x9F (CAN_ADDR_*_BOARD_BASE/LAST в dds240_global_config.h).
+#define CAN_NODE_ID_MIN             0x90
+#define CAN_NODE_ID_MAX             0x9F
+
 // --- Локальные параметры CAN ---
 
 /*
@@ -36,7 +43,6 @@
  * Classic CAN использует 8 байт данных. Размер полезных данных ответа DATA
  * меньше и определяется отдельно в can_protocol.h.
  */
-#define CAN_NODE_ID      0x90U
 #define CAN_DATA_MAX_LEN 8U
 
 // --- Размеры очередей общего каркаса ---
